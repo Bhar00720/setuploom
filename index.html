@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="SetupLoom publishes engineering-grade guides on ergonomic desk setups, studio audio, Class-D amplifiers, 3D printed enclosures, and DIY electronics.">
+    <meta name="keywords" content="desk setup, studio audio, diy bluetooth speaker, class-d amplifier, tpa3110, 18650 bms, 3d printed speaker enclosure, workspace gear">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <title>SetupLoom | Desk Setups, Studio Audio &amp; DIY Hardware Guides</title>
+    <link rel="canonical" href="https://www.setuploom.com/">
+    <link rel="alternate" type="application/rss+xml" title="SetupLoom RSS Feed" href="https://www.setuploom.com/feed.xml">
+    <!-- Pinterest Domain Verify: paste your p:domain_verify meta tag for setuploom.com below -->
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SetupLoom">
+    <meta property="og:title" content="SetupLoom | Desk Setups, Studio Audio &amp; DIY Hardware Guides">
+    <meta property="og:description" content="Blueprints, wiring diagrams, BOMs, and workspace gear guides for builders and creators.">
+    <meta property="og:url" content="https://www.setuploom.com/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SetupLoom | Desk Setups, Studio Audio &amp; DIY Hardware Guides">
+    <meta name="twitter:description" content="Blueprints, wiring diagrams, BOMs, and workspace gear guides for builders and creators.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SetupLoom",
+      "url": "https://www.setuploom.com/",
+      "description": "Independent technical publication covering desk setups, studio acoustics, Class-D audio electronics, and DIY hardware engineering."
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .calc-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            align-items: center;
+        }
+        .calc-inputs { display: grid; gap: 16px; }
+        .calc-field label { display: block; font-size: 13px; color: var(--text-3); margin-bottom: 6px; font-weight: 600; }
+        .calc-field input, .calc-field select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-1);
+            font-size: 14.5px;
+            font-family: inherit;
+        }
+        .calc-output {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 22px;
+            display: grid;
+            gap: 12px;
+        }
+        .calc-stat { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .calc-stat:last-child { border-bottom: none; padding-bottom: 0; }
+        .calc-stat span { font-size: 13.5px; color: var(--text-2); }
+        .calc-stat strong { font-size: 18px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-mark">S</span>
+                <span>SetupLoom</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="blog.html">Guides</a></li>
+                <li><a href="#calculator">Power Calculator</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="featured-split">
+        <div class="container">
+            <div class="split-grid">
+                <article class="lead-story">
+                    <a href="articles/minimalist-ergonomic-desk-setup-guide.html">
+                        <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=80" alt="Minimalist Ergonomic Desk Setup">
+                    </a>
+                    <span class="kicker">Featured Blueprint • Desk Setups</span>
+                    <a href="articles/minimalist-ergonomic-desk-setup-guide.html">
+                        <h1>Minimalist Ergonomic Desk Setup: Single-Cable Routing, Lighting &amp; Studio Audio</h1>
+                    </a>
+                    <p>How to hide every power brick inside a steel under-desk tray, layer CRI 95+ asymmetrical task lighting, and decouple studio speakers from tabletop resonance.</p>
+                    <a href="articles/minimalist-ergonomic-desk-setup-guide.html" class="btn btn-primary">Read the Blueprint &rarr;</a>
+                </article>
+
+                <aside class="latest-rail">
+                    <div class="rail-heading">Latest from the Bench</div>
+                    <a href="articles/diy-bluetooth-speaker.html" class="rail-item">
+                        <span class="kicker">DIY Audio</span>
+                        <h3>How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion)</h3>
+                        <p>Star-ground power bus, 1000&micro;F bulk decoupling, and tested 4&Omega; parts BOM.</p>
+                    </a>
+                    <a href="articles/class-d-amplifier-power-supply-wiring-guide.html" class="rail-item">
+                        <span class="kicker">Class-D Circuits</span>
+                        <h3>Eliminate Bluetooth Whine: Class-D Power &amp; Isolation Guide</h3>
+                        <p>LM2596 ripple filtering and B0505S-1W galvanic isolation for dead-quiet idle.</p>
+                    </a>
+                    <a href="articles/3d-printed-speaker-enclosure-port-tuning-guide.html" class="rail-item">
+                        <span class="kicker">Enclosure CAD</span>
+                        <h3>3D Printed &amp; CNC Speaker Enclosures: Volume, Port Tuning &amp; Sealing</h3>
+                        <p>Dual-chamber layout, 5-perimeter Gyroid print settings, and 60Hz port math.</p>
+                    </a>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">All Technical Guides</h2>
+                    <p class="section-sub">Tested schematics, acoustic math, and verified hardware breakdowns.</p>
+                </div>
+                <a href="blog.html" class="btn btn-outline">Browse All Guides &rarr;</a>
+            </div>
+            <div class="grid-3">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80" alt="Custom 30W DIY Bluetooth Speaker Build" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">DIY Audio • 6 Min Read</div>
+                        <h3 class="card-title">How to Build a Custom 30W Bluetooth Speaker</h3>
+                        <p class="card-excerpt">Complete TPA3110 + 12V 3S Li-Ion + LM2596 wiring schematic and parts BOM.</p>
+                        <a href="articles/diy-bluetooth-speaker.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1609619385002-f40f1df9b7eb?auto=format&fit=crop&w=1200&q=80" alt="12V 3S 18650 Battery Pack with BMS" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">Battery &amp; BMS • 5 Min Read</div>
+                        <h3 class="card-title">How to Wire a 12V 3S 18650 Battery Pack with BMS</h3>
+                        <p class="card-excerpt">Exact balance taps (B-, B1, B2, B+), 10A+ transient sizing, and 5A fuse safety.</p>
+                        <a href="articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80" alt="TWS Stereo Pairing and Acoustic Tuning" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">TWS &amp; DSP • 5 Min Read</div>
+                        <h3 class="card-title">TWS Stereo Pairing &amp; Acoustic Tuning for Dual Speakers</h3>
+                        <p class="card-excerpt">Sync dual cabinets with salvaged TWS earbud PCBs, 60Hz HPF, and 3-band EQ.</p>
+                        <a href="articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="calculator" style="padding-top: 16px;">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Speaker Power &amp; Battery Runtime Calculator</h2>
+                    <p class="section-sub">Size your 12V 3S lithium-ion battery pack and BMS rating before ordering components.</p>
+                </div>
+            </div>
+            <div class="calc-box">
+                <div class="calc-inputs">
+                    <div class="calc-field">
+                        <label for="ampWatts">Total RMS Amplifier Power (Watts)</label>
+                        <input type="number" id="ampWatts" value="30" min="5" max="200">
+                    </div>
+                    <div class="calc-field">
+                        <label for="packConfig">3S 18650 Pack Configuration (11.1V Nominal)</label>
+                        <select id="packConfig">
+                            <option value="2.6">3S1P (2,600 mAh / 28.9 Wh)</option>
+                            <option value="5.2" selected>3S2P (5,200 mAh / 57.7 Wh)</option>
+                            <option value="7.8">3S3P (7,800 mAh / 86.6 Wh)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-output">
+                    <div class="calc-stat"><span>Peak Current Draw (@ 11.1V, 88% eff.)</span><strong id="outPeak">3.07 A</strong></div>
+                    <div class="calc-stat"><span>Recommended Min BMS Rating</span><strong id="outBms">10A – 20A</strong></div>
+                    <div class="calc-stat"><span>Est. Loud Music Runtime (~30% duty)</span><strong id="outRuntime">5.6 hrs</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+                    <p>Independent technical guides on desk setups, studio audio, and DIY electronics hardware.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Guides</h3>
+                    <a href="blog.html">All Articles</a>
+                    <a href="articles/minimalist-ergonomic-desk-setup-guide.html">Minimalist Desk Setup</a>
+                    <a href="articles/diy-bluetooth-speaker.html">30W Speaker Build</a>
+                    <a href="articles/class-d-amplifier-power-supply-wiring-guide.html">Class-D Power Guide</a>
+                </div>
+                <div class="footer-links">
+                    <h3>Publication</h3>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="feed.xml">RSS Feed</a>
+                    <a href="sitemap.xml">Sitemap</a>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 SetupLoom (www.setuploom.com). All rights reserved.</span>
+                <span>hello@setuploom.com</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        (function () {
+            const wInput = document.getElementById('ampWatts');
+            const pSelect = document.getElementById('packConfig');
+            const outPeak = document.getElementById('outPeak');
+            const outBms = document.getElementById('outBms');
+            const outRuntime = document.getElementById('outRuntime');
+            function calc() {
+                const watts = Math.max(5, Number(wInput.value) || 30);
+                const ah = Number(pSelect.value) || 5.2;
+                const wh = 11.1 * ah;
+                const peakA = (watts / 0.88) / 11.1;
+                const avgW = (watts / 0.88) * 0.30;
+                const hrs = wh / avgW;
+                outPeak.textContent = peakA.toFixed(2) + ' A';
+                outBms.textContent = peakA > 8 ? '20A – 30A' : '10A – 20A';
+                outRuntime.textContent = hrs.toFixed(1) + ' hrs';
+            }
+            wInput.addEventListener('input', calc);
+            pSelect.addEventListener('change', calc);
+            calc();
+        })();
+    </script>
+</body>
+</html>

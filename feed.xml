@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SetupLoom - Desk Setups, Studio Audio &amp; DIY Hardware Guides</title>
+    <link>https://www.setuploom.com/</link>
+    <description>Wiring schematics, 3D-printed enclosure CAD math, battery BMS guides, and workspace hardware blueprints.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 16:05:00 GMT</lastBuildDate>
+    <atom:link href="https://www.setuploom.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Minimalist Ergonomic Desk Setup: Single-Cable Routing, Lighting &amp; Studio Audio</title>
+      <link>https://www.setuploom.com/articles/minimalist-ergonomic-desk-setup-guide.html</link>
+      <guid>https://www.setuploom.com/articles/minimalist-ergonomic-desk-setup-guide.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:10:00 GMT</pubDate>
+      <description>Zero-clutter workspace engineering: single-cord standing desk power routing, asymmetrical bias lighting, and ergonomic height math.</description>
+    </item>
+    <item>
+      <title>TWS Stereo Pairing &amp; Acoustic Tuning for Custom Dual Bluetooth Speakers</title>
+      <link>https://www.setuploom.com/articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html</link>
+      <guid>https://www.setuploom.com/articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:05:00 GMT</pubDate>
+      <description>Dual-unit TWS pairing using salvaged earbud PCBs, 60Hz high-pass protection, and 3-band EQ tuning.</description>
+    </item>
+    <item>
+      <title>How to Wire a 12V 3S 18650 Battery Pack with BMS for Portable Speakers</title>
+      <link>https://www.setuploom.com/articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html</link>
+      <guid>https://www.setuploom.com/articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:04:00 GMT</pubDate>
+      <description>Exact 3S BMS balance taps, 10A+ transient sizing, 5A fuse protection, and runtime math.</description>
+    </item>
+    <item>
+      <title>3D Printed &amp; CNC Speaker Enclosure Design: Volume, Port Tuning &amp; Sealing</title>
+      <link>https://www.setuploom.com/articles/3d-printed-speaker-enclosure-port-tuning-guide.html</link>
+      <guid>https://www.setuploom.com/articles/3d-printed-speaker-enclosure-port-tuning-guide.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:03:00 GMT</pubDate>
+      <description>Dual-chamber acoustic layout, 5-perimeter Gyroid print settings, and 60Hz bass-reflex port math.</description>
+    </item>
+    <item>
+      <title>Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide (TPA3110 / TPA3116)</title>
+      <link>https://www.setuploom.com/articles/class-d-amplifier-power-supply-wiring-guide.html</link>
+      <guid>https://www.setuploom.com/articles/class-d-amplifier-power-supply-wiring-guide.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:02:00 GMT</pubDate>
+      <description>Eliminate Bluetooth whine and bass brownouts with LM2596 ripple filtering and B0505S-1W galvanic isolation.</description>
+    </item>
+    <item>
+      <title>How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)</title>
+      <link>https://www.setuploom.com/articles/diy-bluetooth-speaker.html</link>
+      <guid>https://www.setuploom.com/articles/diy-bluetooth-speaker.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:01:00 GMT</pubDate>
+      <description>Complete power-bus schematic, star-grounding rules, and parts BOM for clean 2x15W wireless sound.</description>
+    </item>
+  </channel>
+</rss>

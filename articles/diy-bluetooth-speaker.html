@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Learn how to build a custom 30W DIY Bluetooth speaker using a TPA3110 Class-D amplifier, 12V 3S lithium-ion battery pack, and LM2596 buck converter. Full wiring diagram &amp; BOM.">
+    <meta name="keywords" content="how to build a custom bluetooth speaker, diy bluetooth speaker, tpa3110 amplifier wiring, 12v lithium-ion speaker battery, lm2596 buck converter audio, 30w portable bluetooth speaker build, custom tws speaker">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <title>How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide) | SetupLoom</title>
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.setuploom.com/articles/diy-bluetooth-speaker.html">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)">
+    <meta property="og:description" content="Zero-BS engineering guide to building a 30W DIY Bluetooth speaker with a TPA3110 Class-D amp, 12V lithium-ion battery pack, and LM2596 buck regulator.">
+    <meta property="og:url" content="https://www.setuploom.com/articles/diy-bluetooth-speaker.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SetupLoom">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)">
+    <meta name="twitter:description" content="Complete power-bus wiring diagram, star-grounding guide, and parts BOM for a 30W DIY Bluetooth speaker.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- JSON-LD Article Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.setuploom.com/articles/diy-bluetooth-speaker.html"
+      },
+      "headline": "How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)",
+      "description": "A zero-fluff engineering guide to building a 30W DIY Bluetooth speaker using a TPA3110 Class-D amplifier, 12V 3S lithium-ion battery pack, and LM2596 buck converter.",
+      "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80",
+      "author": {
+        "@type": "Organization",
+        "name": "SetupLoom",
+        "url": "https://www.setuploom.com/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SetupLoom",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.setuploom.com/assets/logo.png"
+        }
+      },
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28"
+    }
+    </script>
+
+    <!-- JSON-LD FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why use an LM2596 buck converter with a TPA3110 amplifier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The TPA3110 runs directly off a 12V 3S lithium-ion battery pack, while external Bluetooth receivers, status LEDs, and auxiliary logic need a regulated 5.0V rail. Using an LM2596 buck converter prevents over-voltage damage and isolates logic power."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bridge L- and R- speaker outputs on a TPA3110 board?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. TPA3110 outputs are Bridge-Tied Load (BTL), meaning both positive and negative terminals are actively driven. Connecting L- and R- together or to ground will trigger protection or damage the amplifier IC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop Bluetooth ground-loop whine in a DIY speaker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a star-ground wiring topology where the TPA3110 ground and LM2596 ground meet at a single physical node near the battery BMS negative terminal rather than daisy-chaining ground wires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What battery pack is best for a 30W TPA3110 Bluetooth speaker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 12V 3S lithium-ion battery pack (11.1V nominal, 12.6V full charge) with an integrated 10A+ BMS handles 3A+ bass transient peaks without voltage sag or premature brownouts."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article-container { max-width: 780px; margin: 0 auto; padding: 48px 22px 80px; }
+        .article-header { margin-bottom: 30px; }
+        .article-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
+        .article-breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .article-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; line-height: 1.16; color: var(--text-1); margin-bottom: 14px; letter-spacing: -0.02em; }
+        .article-meta { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--text-3); flex-wrap: wrap; }
+        .article-featured-img { width: 100%; height: auto; max-height: 440px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin: 24px 0 34px; display: block; }
+        .article-body { font-size: 17px; line-height: 1.78; color: var(--text-2); }
+        .article-body h2 { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--text-1); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .article-body h3 { font-size: 19px; font-weight: 700; color: var(--text-1); margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 18px; color: var(--text-2); }
+        .article-body ul, .article-body ol { margin: 12px 0 22px 24px; color: var(--text-2); }
+        .article-body li { margin-bottom: 9px; line-height: 1.7; }
+        .article-body strong { color: var(--text-1); }
+        .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+        .article-body code { background: var(--bg-muted); padding: 2px 6px; border-radius: 5px; font-size: 0.88em; color: var(--text-1); border: 1px solid var(--border); }
+        .toc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 30px; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+        .toc-bar a { font-size: 13px; font-weight: 600; color: var(--text-2); text-decoration: none; padding: 4px 11px; border-radius: 999px; background: var(--bg-muted); }
+        .toc-bar a:hover { background: var(--text-1); color: #ffffff; }
+        .btn-price { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: var(--text-1); color: #ffffff !important; font-size: 12px; font-weight: 600; text-decoration: none !important; vertical-align: middle; }
+        .btn-price:hover { background: var(--accent); }
+        .mermaid-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; overflow-x: auto; margin: 24px 0; text-align: center; }
+        .desk-blueprint { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px 0; display: grid; gap: 12px; }
+        .zone-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .zone-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+        .zone-box.zone-under { border-color: #d97706; background: #fffbeb; }
+        .zone-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; }
+        .zone-title { font-size: 14.5px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+        .zone-detail { font-size: 12.5px; color: var(--text-3); line-height: 1.45; }
+        .spec-table-wrap { overflow-x: auto; margin: 24px 0; border-radius: 10px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-surface); text-align: left; }
+        .spec-table th, .spec-table td { padding: 11px 15px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: var(--bg-muted); color: var(--text-1); font-weight: 700; }
+        .alert-box { background: #fffbeb; border-left: 3px solid #d97706; padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 14.5px; color: var(--text-2); }
+        .alert-box strong { color: #92400e; }
+        .bom-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin: 22px 0; }
+        .bom-card ul { margin: 0 0 0 20px; }
+        .faq-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+        .faq-item h3 { margin: 0 0 8px; font-size: 17px; color: var(--text-1); }
+        .faq-item p { margin: 0; font-size: 15px; color: var(--text-2); line-height: 1.6; }
+        .author-box { display: flex; align-items: center; gap: 18px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 44px 0; }
+        .author-info h3 { margin: 0 0 4px; font-size: 17px; color: var(--text-1); }
+        .author-info p { margin: 0; font-size: 14px; color: var(--text-3); line-height: 1.5; }
+        .related-links { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 32px; }
+        .related-links h3 { margin: 0 0 14px; font-size: 17px; color: var(--text-1); }
+        .related-links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 8px; font-size: 14.5px; }
+        .related-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- ══ NAVBAR ══════════════════════════════════════════ -->
+        <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-mark">S</span>
+                <span>SetupLoom</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="../blog.html" class="active">Guides</a></li>
+                <li><a href="../index.html#calculator">Power Calculator</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ══ MAIN ARTICLE ════════════════════════════════════ -->
+    <main class="article-container">
+        <header class="article-header">
+            <div class="article-breadcrumb">
+                <a href="/">Home</a> &rsaquo;
+                <a href="../blog.html">Blog</a> &rsaquo;
+                <span>DIY 30W Bluetooth Speaker</span>
+            </div>
+            <h1 class="article-title">How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)</h1>
+            <div class="article-meta">
+                <span>By SetupLoom Editorial Team</span>
+                <span>•</span>
+                <span>November 28, 2026</span>
+                <span>•</span>
+                <span>6 Min Read</span>
+                <span>•</span>
+                <span style="color: var(--accent); font-weight: 600;">DIY Audio Engineering</span>
+            </div>
+        </header>
+
+        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80" data-pin-media="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1000&h=1500&q=80" alt="Custom 30W DIY Bluetooth Speaker Build with TPA3110 Amplifier" class="article-featured-img">
+
+        <div class="article-body">
+            <p>Off-the-shelf portable speakers trade acoustic volume and repairability for glued-together plastic shells. When you build your own Bluetooth speaker from discrete modules, you control the enclosure volume, driver sensitivity, power rail stability, and thermal headroom.</p>
+
+            <p>This guide walks through a proven, repeatable <strong>2 &times; 15W (30W total) stereo build</strong> powered by a 12V lithium-ion pack. It avoids the classic beginner mistakes&mdash;power-supply whine, brownouts on bass transients, and starved Bluetooth receiver rails.</p>
+
+            <div class="alert-box">
+                <strong>Affiliate Disclosure:</strong> Some hardware links below are affiliate links. As an Amazon Associate, SetupLoom may earn a small commission from qualifying purchases at no extra cost to you.
+            </div>
+            <nav class="toc-bar" aria-label="Article sections"><a href="#bom">Parts BOM</a><a href="#wiring">Wiring Diagram</a><a href="#steps">Build Steps</a><a href="#faq">FAQ</a></nav>
+
+            <h2>System Architecture &amp; Power Budget</h2>
+            <p>At full tilt into 4-ohm loads, a dual-channel 15W Class-D stage draws roughly 30W of acoustic power. Accounting for ~88% Class-D efficiency, peak input draw sits near 34W (~2.8A at 12V). Music has a crest factor, so average draw is much lower, but your power bus must handle 3A+ instantaneous peaks without voltage sag.</p>
+            <p>To keep digital Bluetooth noise out of the analog input stage, we split the 12V bus:</p>
+            <ol>
+                <li><strong>Main Amplifier Rail (12V Direct):</strong> Feeds the Class-D output stage directly from the battery BMS.</li>
+                <li><strong>Regulated Logic Rail (5V Buck):</strong> Steps 12V down to a clean 5V for indicator LEDs, auxiliary USB charging, or a standalone 5V Bluetooth receiver.</li>
+            </ol>
+
+            <h2 id="bom">What You Need (Parts BOM)</h2>
+            <p>Every component below is selected for electrical compatibility and thermal margin. Swap parts only if you verify voltage and current ratings.</p>
+            <div class="bom-card">
+                <ul>
+                    <li><strong><a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener">TPA3110 Amplifier</a> <a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> A 2 &times; 15W Class-D stereo amplifier board (look for variants with integrated Bluetooth 5.0 or pair with a dedicated BT receiver). Operates cleanly from 8V to 24V DC.</li>
+                    <li><strong><a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener">12V Lithium-Ion Pack</a> <a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> A 3S (11.1V nominal, 12.6V peak) lithium-ion battery pack with an integrated 10A+ BMS for over-discharge and short-circuit protection.</li>
+                    <li><strong><a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a> <a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> Adjustable DC-DC buck converter to step 12.6V down to a rock-solid 5.0V for auxiliary logic, status LEDs, or an external Bluetooth receiver.</li>
+                    <li><strong><a href="https://link.amazon/B0d1Ejz6f" target="_blank" rel="nofollow sponsored noopener">Drivers (&times;2)</a> <a href="https://link.amazon/B0d1Ejz6f" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> 3-inch or 4-inch full-range 4&Omega; speakers rated for 15W&ndash;25W RMS.</li>
+                    <li><strong>Enclosure:</strong> 12mm Baltic birch plywood or 4mm-wall PETG/ABS 3D-printed shell (~2.5L to 3.5L internal volume per driver, sealed or ported).</li>
+                    <li><strong>Hardware:</strong> <a href="https://link.amazon/B04IQGOGw" target="_blank" rel="nofollow sponsored noopener">SPST latching rocker switch (10A)</a> <a href="https://link.amazon/B04IQGOGw" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>, <a href="https://link.amazon/B057SNM0h" target="_blank" rel="nofollow sponsored noopener">5.5 &times; 2.1mm DC barrel charging jack</a> <a href="https://link.amazon/B057SNM0h" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>, <a href="https://link.amazon/B000sKd8r" target="_blank" rel="nofollow sponsored noopener">18 AWG silicone wire</a> <a href="https://link.amazon/B000sKd8r" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>, and acoustic polyfill.</li>
+                </ul>
+            </div>
+
+            <h2 id="steps">Step 1: Dial In the LM2596 Buck Converter First</h2>
+            <p><strong>Never connect a load to an uncalibrated buck converter.</strong> Adjustable LM2596 boards often ship set to pass input voltage straight through or sit at an arbitrary 9V.</p>
+            <ol>
+                <li>Wire the <a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener">12V Lithium-Ion Pack</a> positive and negative leads to <code>IN+</code> and <code>IN-</code> on the <a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a>.</li>
+                <li>Probe <code>OUT+</code> and <code>OUT-</code> with a multimeter set to DC volts.</li>
+                <li>Turn the brass potentiometer screw counter-clockwise (often 10&ndash;15 turns) until the meter locks onto <strong>5.00V</strong>.</li>
+                <li>Add a dab of hot glue or nail polish to the pot screw so speaker vibrations don't drift your voltage rail.</li>
+            </ol>
+
+            <h2 id="wiring">Step 2: Star-Ground Wiring &amp; Power Bus</h2>
+            <p>Daisy-chaining ground wires between a high-current Class-D amp and a sensitive 5V logic rail creates a ground loop&mdash;heard as a high-pitched whine whenever Bluetooth is searching or audio is paused. Use a <strong>star-ground topology</strong> where all negative returns meet at one physical node right at the battery/switch.</p>
+
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart TB
+    BAT["12V 3S Li-Ion Pack + 10A BMS\n(11.1V Nom / 12.6V Max)"]
+    CHG["5.5x2.1mm DC Charge Jack\n(12.6V 2A CC/CV Input)"]
+    SW["10A SPST Latching Rocker Switch"]
+    STAR["STAR GROUND NODE\n(Single Physical Junction)"]
+    CAP["1000uF / 25V Low-ESR Cap\n(Across Amp VCC/GND)"]
+    AMP["TPA3110 Class-D Amp\n(VCC: 8-24V | BTL Outputs)"]
+    BUCK["LM2596 Buck Converter\n(Calibrated to 5.00V OUT)"]
+    AUX["Status LEDs / External BT Rail\n(5.0V Regulated)"]
+    SPKL["Left 4-Ohm Driver\n(15W-25W RMS)"]
+    SPKR["Right 4-Ohm Driver\n(15W-25W RMS)"]
+
+    CHG -->|"+ 18 AWG"| BAT
+    CHG -->|"- 18 AWG"| STAR
+    BAT -->|"P+ 16 AWG Red"| SW
+    BAT -->|"P- 16 AWG Black"| STAR
+    SW -->|"Switched +12V (16 AWG)"| CAP
+    CAP -->|"VCC (16 AWG)"| AMP
+    SW -->|"Switched +12V (18 AWG)"| BUCK
+    STAR -->|"GND (16 AWG)"| AMP
+    STAR -->|"IN- (18 AWG)"| BUCK
+    BUCK -->|"OUT+ 5.00V (22 AWG)"| AUX
+    BUCK -->|"OUT- GND (22 AWG)"| AUX
+    AMP -->|"L+ / L- Twisted 18 AWG"| SPKL
+    AMP -->|"R+ / R- Twisted 18 AWG"| SPKR
+                </pre>
+            </div>
+
+            <h3>Pin-to-Pin Wiring Matrix</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>From Terminal</th><th>To Terminal</th><th>Wire Gauge</th><th>Signal / Voltage</th><th>Critical Rule</th></tr></thead>
+                    <tbody>
+                        <tr><td>Battery <code>P+</code></td><td>Rocker Switch Pin 1</td><td>16 AWG Red</td><td>10.0V&ndash;12.6V DC</td><td>Keep lead under 15 cm</td></tr>
+                        <tr><td>Rocker Switch Pin 2</td><td>TPA3110 <code>VCC</code> &amp; LM2596 <code>IN+</code></td><td>16 / 18 AWG Red</td><td>Switched 12V Bus</td><td>Parallel 1000&micro;F/25V cap at amp</td></tr>
+                        <tr><td>Battery <code>P-</code></td><td>Star-Ground Node</td><td>16 AWG Black</td><td>0V Reference</td><td>All grounds meet here only</td></tr>
+                        <tr><td>LM2596 <code>OUT+ / OUT-</code></td><td>5V Aux / BT Module</td><td>22 AWG</td><td>5.00V Regulated</td><td>Verify 5.00V before connecting</td></tr>
+                        <tr><td>TPA3110 <code>L+/L-</code> &amp; <code>R+/R-</code></td><td>Left &amp; Right 4&Omega; Drivers</td><td>18 AWG Twisted</td><td>BTL Audio Output</td><td>Never tie L- and R- together</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Wiring Checklist</h3>
+            <ul>
+                <li>Keep speaker leads (<code>L+/L-</code>, <code>R+/R-</code>) twisted together to minimize EMI radiation.</li>
+                <li><strong>Never</strong> bridge <code>L-</code> and <code>R-</code> together on a TPA3110&mdash;Class-D outputs are BTL (Bridge-Tied Load) and both terminals are actively driven. Shorting them to ground or each other will trip protection or fry the IC.</li>
+                <li>Place a 1000&micro;F / 25V low-ESR electrolytic capacitor across the TPA3110 <code>VCC</code> and <code>GND</code> pads if you hear clipping on heavy kick drums.</li>
+            </ul>
+
+            <h2>Step 3: Enclosure Volume &amp; Acoustic Sealing</h2>
+            <p>An unbaffled speaker sounds thin because rear pressure waves cancel front waves (acoustic dipole cancellation).</p>
+            <ul>
+                <li><strong>Sealed vs. Ported:</strong> A sealed box stuffed loosely with acoustic polyfill (~50% fill) gives tight transient response and protects small drivers from over-excursion below resonance.</li>
+                <li><strong>Airtight Joints:</strong> Run a bead of wood glue (or silicone for 3D prints) along every internal seam. Use closed-cell EVA foam gaskets under the speaker frames and terminal cups. Any air leak creates audible chuffing at high volume.</li>
+            </ul>
+
+            <h2>Step 4: Bench Test Before Final Assembly</h2>
+            <p>Before bolting the rear panel shut:</p>
+            <ol>
+                <li>Power on with no audio playing and put your ear 5 cm from the cone. You should hear only a faint thermal hiss&mdash;no clicking or whine.</li>
+                <li>Pair via Bluetooth and sweep a 40Hz&ndash;18kHz tone at 50% volume to catch panel rattles or air leaks early.</li>
+                <li>Monitor the <strong>TPA3110</strong> heatsink and <strong>LM2596</strong> inductor after 15 minutes at 75% volume; both should stay warm to the touch, not scorching.</li>
+            </ol>
+            <p>Once verified, seal the backplate, charge the 3S pack to 12.6V with a dedicated 12.6V CC/CV Li-ion charger, and enjoy clean, repairable 30W wireless audio.</p>
+
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item">
+                <h3>Why use an LM2596 buck converter with a TPA3110 amplifier?</h3>
+                <p>The TPA3110 runs directly off a 12V 3S lithium-ion battery pack, while external Bluetooth receivers, status LEDs, and auxiliary logic need a regulated 5.0V rail. Using an LM2596 buck converter prevents over-voltage damage and isolates logic power.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I bridge L- and R- speaker outputs on a TPA3110 board?</h3>
+                <p>No. TPA3110 outputs are Bridge-Tied Load (BTL), meaning both positive and negative terminals are actively driven. Connecting L- and R- together or to ground will trigger protection or damage the amplifier IC.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I stop Bluetooth ground-loop whine in a DIY speaker?</h3>
+                <p>Use a star-ground wiring topology where the TPA3110 ground and LM2596 ground meet at a single physical node near the battery BMS negative terminal rather than daisy-chaining ground wires.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What battery pack is best for a 30W TPA3110 Bluetooth speaker?</h3>
+                <p>A 12V 3S lithium-ion battery pack (11.1V nominal, 12.6V full charge) with an integrated 10A+ BMS handles 3A+ bass transient peaks without voltage sag or premature brownouts.</p>
+            </div>
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <span class="brand-mark" style="width:52px;height:52px;font-size:20px;flex-shrink:0;">S</span>
+                <div class="author-info">
+                    <h3><a href="../about.html" style="color: var(--text-1); text-decoration: none;">SetupLoom Engineering Team</a></h3>
+                    <p>We build practical hardware guides, productivity tools, and web applications for makers, engineers, and developers.</p>
+                </div>
+            </div>
+
+            <!-- Related Articles -->
+            <div class="related-links">
+                <h3>Explore More Hardware &amp; Tech Guides</h3>
+                                                            </div>
+        </div>
+    </main>
+
+    <!-- ══ FOOTER ══════════════════════════════════════════ -->
+        <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+                    <p>Independent technical guides on desk setups, studio audio, and DIY electronics hardware.</p>
+                </div>
+                <div class="footer-links"><h3>Publication</h3><a href="../blog.html">All Guides</a><a href="../about.html">About Us</a><a href="../contact.html">Contact</a></div>
+                <div class="footer-links"><h3>Legal</h3><a href="../privacy.html">Privacy Policy</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
+            </div>
+            <div class="footer-bottom"><span>&copy; 2026 SetupLoom (www.setuploom.com). All rights reserved.</span><span>hello@setuploom.com</span></div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</body>
+</html>

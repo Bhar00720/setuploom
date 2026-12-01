@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Browse all SetupLoom engineering guides: minimalist desk setups, DIY Bluetooth speakers, Class-D power isolation, 3D printed enclosures, and 18650 BMS wiring.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <title>All Guides &amp; Build Blueprints | SetupLoom</title>
+    <link rel="canonical" href="https://www.setuploom.com/blog.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SetupLoom">
+    <meta property="og:title" content="All Guides &amp; Build Blueprints | SetupLoom">
+    <meta property="og:description" content="Technical hardware guides, wiring diagrams, and studio audio setups.">
+    <meta property="og:url" content="https://www.setuploom.com/blog.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="blog.html" class="active">Guides</a></li>
+                <li><a href="index.html#calculator">Power Calculator</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: 42px;">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h1 class="section-title" style="font-size: 36px;">Engineering &amp; Setup Guides</h1>
+                    <p class="section-sub">Filter by discipline—verified component specs, spatial layouts, and wiring diagrams.</p>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Guides</button>
+                <button class="filter-btn" data-filter="desk-setup">Desk Setups</button>
+                <button class="filter-btn" data-filter="diy-audio">DIY Audio</button>
+                <button class="filter-btn" data-filter="power">Class-D &amp; Power</button>
+                <button class="filter-btn" data-filter="enclosures">Enclosures &amp; CAD</button>
+                <button class="filter-btn" data-filter="battery">18650 &amp; BMS</button>
+                <button class="filter-btn" data-filter="tws">TWS &amp; DSP</button>
+            </div>
+
+            <div class="grid-3">
+                <article class="card article-card" data-category="desk-setup">
+                    <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=80" alt="Minimalist Ergonomic Standing Desk Setup" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">Desk Setups • 2026-12-01</div>
+                        <h2 class="card-title">Minimalist Ergonomic Desk Setup: Single-Cable Routing, Lighting &amp; Studio Audio</h2>
+                        <p class="card-excerpt">3-zone desk layout, CRI 95+ asymmetrical bias lighting, and ergonomic height math.</p>
+                        <a href="articles/minimalist-ergonomic-desk-setup-guide.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card article-card" data-category="diy-audio">
+                    <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80" alt="Custom 30W DIY Bluetooth Speaker Build" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">DIY Audio • 2026-11-28</div>
+                        <h2 class="card-title">How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion)</h2>
+                        <p class="card-excerpt">Complete power-bus schematic, star-grounding rules, and parts BOM for clean 2&times;15W wireless sound.</p>
+                        <a href="articles/diy-bluetooth-speaker.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card article-card" data-category="power">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Class-D Amplifier Power Supply and Isolation" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">Class-D &amp; Power • 2026-11-29</div>
+                        <h2 class="card-title">Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide</h2>
+                        <p class="card-excerpt">Eliminate Bluetooth whine and bass brownouts with LM2596 ripple filtering and B0505S-1W galvanic isolation.</p>
+                        <a href="articles/class-d-amplifier-power-supply-wiring-guide.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card article-card" data-category="enclosures">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" alt="3D Printed and CNC Speaker Enclosure Design" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">Enclosures &amp; CAD • 2026-11-29</div>
+                        <h2 class="card-title">3D Printed &amp; CNC Speaker Enclosure: Volume, Port Tuning &amp; Sealing</h2>
+                        <p class="card-excerpt">Dual-chamber acoustic layout, 5-perimeter Gyroid print settings, and 60Hz bass-reflex port math.</p>
+                        <a href="articles/3d-printed-speaker-enclosure-port-tuning-guide.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card article-card" data-category="battery">
+                    <img src="https://images.unsplash.com/photo-1609619385002-f40f1df9b7eb?auto=format&fit=crop&w=1200&q=80" alt="12V 3S 18650 Battery Pack with BMS" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">18650 &amp; BMS • 2026-11-29</div>
+                        <h2 class="card-title">How to Wire a 12V 3S 18650 Battery Pack with BMS for Portable Speakers</h2>
+                        <p class="card-excerpt">Exact 3S BMS balance taps, 10A+ transient sizing, 5A fuse protection, and runtime math.</p>
+                        <a href="articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card article-card" data-category="tws">
+                    <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80" alt="Dual TWS Stereo Bluetooth Speaker Tuning" class="card-img">
+                    <div class="card-body">
+                        <div class="card-meta">TWS &amp; DSP • 2026-11-29</div>
+                        <h2 class="card-title">TWS Stereo Pairing &amp; Acoustic Tuning for Custom Dual Bluetooth Speakers</h2>
+                        <p class="card-excerpt">Dual-unit TWS sync using salvaged earbud PCBs, 60Hz high-pass protection, and 3-band EQ targets.</p>
+                        <a href="articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html" class="card-link">Read Guide &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+                    <p>Independent technical guides on desk setups, studio audio, and DIY electronics hardware.</p>
+                </div>
+                <div class="footer-links"><h3>Publication</h3><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="feed.xml">RSS Feed</a></div>
+                <div class="footer-links"><h3>Legal</h3><a href="privacy.html">Privacy Policy</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a></div>
+            </div>
+            <div class="footer-bottom"><span>&copy; 2026 SetupLoom (www.setuploom.com). All rights reserved.</span><span>hello@setuploom.com</span></div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

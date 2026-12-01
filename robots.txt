@@ -1,0 +1,25 @@
+# SetupLoom — robots.txt
+# https://www.setuploom.com
+
+User-agent: *
+Allow: /
+Disallow: /data/
+
+# Pinterest Crawler
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: Pinterest
+Allow: /
+
+# AI Search Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.setuploom.com/sitemap.xml

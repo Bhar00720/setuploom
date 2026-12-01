@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Design studio-grade 3D printed and CNC birch-plywood enclosures for DIY Bluetooth speakers. Internal volume math, bass-reflex port tuning, and airtight sealing.">
+    <meta name="keywords" content="3d printed speaker enclosure, cnc speaker box design, bass reflex port calculator, diy bluetooth speaker cabinet, speaker enclosure sealing">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <title>3D Printed &amp; CNC Speaker Enclosure Design: Volume &amp; Port Tuning | SetupLoom</title>
+    <link rel="canonical" href="https://www.setuploom.com/articles/3d-printed-speaker-enclosure-port-tuning-guide.html">
+
+    <meta property="og:title" content="3D Printed &amp; CNC Speaker Enclosure Design: Volume, Port Tuning &amp; Sealing">
+    <meta property="og:description" content="Internal chamber volume, 3D print wall-line settings, bass-reflex port math, and airtight sealing for custom Bluetooth speakers.">
+    <meta property="og:url" content="https://www.setuploom.com/articles/3d-printed-speaker-enclosure-port-tuning-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SetupLoom">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3D Printed &amp; CNC Speaker Enclosure Design Guide">
+    <meta name="twitter:description" content="Stop cabinet rattle and chuffing: enclosure volume, gyroid infill, port length math, and EVA gasket sealing.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.setuploom.com/articles/3d-printed-speaker-enclosure-port-tuning-guide.html"
+      },
+      "headline": "3D Printed & CNC Speaker Enclosure Design: Volume, Port Tuning & Sealing",
+      "description": "Design studio-grade 3D printed and CNC birch-plywood enclosures for DIY Bluetooth speakers. Internal volume math, bass-reflex port tuning, and airtight sealing.",
+      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+      "author": { "@type": "Organization", "name": "SetupLoom", "url": "https://www.setuploom.com/about.html" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SetupLoom",
+        "logo": { "@type": "ImageObject", "url": "https://www.setuploom.com/assets/logo.png" }
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How thick should 3D printed speaker enclosure walls be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use 5 to 6 perimeters (3.5mm to 4.5mm wall thickness) with 40% to 60% Gyroid infill in PETG or ASA/ABS, plus internal cross-bracing ribs to eliminate cabinet resonance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What internal volume do 3-inch to 4-inch full-range drivers need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aim for 1.8L to 2.5L per driver for a sealed enclosure with 50% polyfill, or 2.8L to 3.8L per driver for a bass-reflex ported box tuned to 55Hz-65Hz."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article-container { max-width: 780px; margin: 0 auto; padding: 48px 22px 80px; }
+        .article-header { margin-bottom: 30px; }
+        .article-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
+        .article-breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .article-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; line-height: 1.16; color: var(--text-1); margin-bottom: 14px; letter-spacing: -0.02em; }
+        .article-meta { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--text-3); flex-wrap: wrap; }
+        .article-featured-img { width: 100%; height: auto; max-height: 440px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin: 24px 0 34px; display: block; }
+        .article-body { font-size: 17px; line-height: 1.78; color: var(--text-2); }
+        .article-body h2 { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--text-1); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .article-body h3 { font-size: 19px; font-weight: 700; color: var(--text-1); margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 18px; color: var(--text-2); }
+        .article-body ul, .article-body ol { margin: 12px 0 22px 24px; color: var(--text-2); }
+        .article-body li { margin-bottom: 9px; line-height: 1.7; }
+        .article-body strong { color: var(--text-1); }
+        .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+        .article-body code { background: var(--bg-muted); padding: 2px 6px; border-radius: 5px; font-size: 0.88em; color: var(--text-1); border: 1px solid var(--border); }
+        .toc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 30px; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+        .toc-bar a { font-size: 13px; font-weight: 600; color: var(--text-2); text-decoration: none; padding: 4px 11px; border-radius: 999px; background: var(--bg-muted); }
+        .toc-bar a:hover { background: var(--text-1); color: #ffffff; }
+        .btn-price { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: var(--text-1); color: #ffffff !important; font-size: 12px; font-weight: 600; text-decoration: none !important; vertical-align: middle; }
+        .btn-price:hover { background: var(--accent); }
+        .mermaid-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; overflow-x: auto; margin: 24px 0; text-align: center; }
+        .desk-blueprint { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px 0; display: grid; gap: 12px; }
+        .zone-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .zone-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+        .zone-box.zone-under { border-color: #d97706; background: #fffbeb; }
+        .zone-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; }
+        .zone-title { font-size: 14.5px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+        .zone-detail { font-size: 12.5px; color: var(--text-3); line-height: 1.45; }
+        .spec-table-wrap { overflow-x: auto; margin: 24px 0; border-radius: 10px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-surface); text-align: left; }
+        .spec-table th, .spec-table td { padding: 11px 15px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: var(--bg-muted); color: var(--text-1); font-weight: 700; }
+        .alert-box { background: #fffbeb; border-left: 3px solid #d97706; padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 14.5px; color: var(--text-2); }
+        .alert-box strong { color: #92400e; }
+        .bom-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin: 22px 0; }
+        .bom-card ul { margin: 0 0 0 20px; }
+        .faq-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+        .faq-item h3 { margin: 0 0 8px; font-size: 17px; color: var(--text-1); }
+        .faq-item p { margin: 0; font-size: 15px; color: var(--text-2); line-height: 1.6; }
+        .author-box { display: flex; align-items: center; gap: 18px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 44px 0; }
+        .author-info h3 { margin: 0 0 4px; font-size: 17px; color: var(--text-1); }
+        .author-info p { margin: 0; font-size: 14px; color: var(--text-3); line-height: 1.5; }
+        .related-links { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 32px; }
+        .related-links h3 { margin: 0 0 14px; font-size: 17px; color: var(--text-1); }
+        .related-links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 8px; font-size: 14.5px; }
+        .related-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+        <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-mark">S</span>
+                <span>SetupLoom</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="../blog.html" class="active">Guides</a></li>
+                <li><a href="../index.html#calculator">Power Calculator</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container">
+        <header class="article-header">
+            <div class="article-breadcrumb">
+                <a href="/">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; <span>Speaker Enclosures</span>
+            </div>
+            <h1 class="article-title">3D Printed &amp; CNC Speaker Enclosure Design: Volume, Port Tuning &amp; Sealing</h1>
+            <div class="article-meta">
+                <span>By SetupLoom Editorial Team</span><span>•</span><span>November 29, 2026</span><span>•</span><span>5 Min Read</span><span>•</span><span style="color: var(--accent); font-weight: 600;">Enclosure CAD</span>
+            </div>
+        </header>
+
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" data-pin-media="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&h=1500&q=80" alt="3D Printed and CNC Custom Bluetooth Speaker Enclosure" class="article-featured-img">
+
+        <div class="article-body">
+            <p>You can buy the best amplifier and drivers on the market, drop them into a thin, leaky box, and end up with hollow, rattling midrange. In a custom Bluetooth speaker, <strong>the enclosure is 60% of the sound</strong>.</p>
+            <p>Whether you print in PETG/ABS or CNC-route 12mm Baltic birch, the same acoustic physics apply: rigidity, internal air volume, and airtight sealing.</p>
+
+            <div class="alert-box">
+                <strong>Affiliate Disclosure:</strong> Some hardware links below are affiliate links. As an Amazon Associate, SetupLoom may earn a small commission from qualifying purchases at no extra cost to you.
+            </div>
+            <nav class="toc-bar" aria-label="Article sections"><a href="#bom">Hardware &amp; Materials</a><a href="#layout">Chamber Layout</a><a href="#tuning">Port Math</a><a href="#faq">FAQ</a></nav>
+
+            <h2 id="bom">Electronics &amp; Hardware Fitment</h2>
+            <p>Before drawing your CAD model, lock in your internal electronics bay dimensions so you subtract their displaced volume from your acoustic chamber:</p>
+            <div class="bom-card">
+                <ul>
+                    <li><strong><a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener">TPA3110 Amplifier</a> <a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> Compact 2 &times; 15W Class-D board&mdash;mount on brass M3 standoffs with at least 10mm airflow clearance above the heatsink.</li>
+                    <li><strong><a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener">12V Lithium-Ion Pack</a> <a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> Strap down with high-density EVA foam and Velcro in a dedicated rear compartment so it never rattles against the baffle.</li>
+                    <li><strong><a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a> <a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> Mount alongside the amp board away from speaker magnets.</li>
+                    <li><strong>Enclosure &amp; Acoustic Materials:</strong> <a href="https://link.amazon/B07bF2Gly" target="_blank" rel="nofollow sponsored noopener">Black PLA 1.75mm Filament</a> <a href="https://link.amazon/B07bF2Gly" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a> (for indoor builds; use PETG/ASA for hot cars), <a href="https://link.amazon/B0jbcZMi8" target="_blank" rel="nofollow sponsored noopener">Passive Radiator</a> <a href="https://link.amazon/B0jbcZMi8" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a> or <a href="https://link.amazon/B013vzcD8" target="_blank" rel="nofollow sponsored noopener">Bass-Reflex Port Tube</a> <a href="https://link.amazon/B013vzcD8" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>, <a href="https://link.amazon/B03gSYiCo" target="_blank" rel="nofollow sponsored noopener">Closed-Cell EVA Foam Gasket Tape</a> <a href="https://link.amazon/B03gSYiCo" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>, and <a href="https://link.amazon/B0alONrVu" target="_blank" rel="nofollow sponsored noopener">Acoustic Polyfill Stuffing</a> <a href="https://link.amazon/B0alONrVu" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>.</li>
+                </ul>
+            </div>
+
+            <h2 id="layout">Dual-Chamber Mechanical &amp; Acoustic Layout</h2>
+            <p>Isolating the electronics bay from the pressurized acoustic chamber prevents air leaks around switches/jacks and keeps the battery from vibrating against the baffle:</p>
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart LR
+    subgraph AC["Pressurized Acoustic Chamber (Airtight)"]
+        DRV["4-Ohm Full-Range Drivers\n(2mm EVA Foam Gasket)"]
+        FILL["50% Acoustic Polyfill\n(Dampens Standing Waves)"]
+        PR["Passive Radiator OR\n32mm Flared Bass-Reflex Port"]
+    end
+    WALL["Sealed Internal Bulkhead\n(Silicone / Epoxy Wire Pass-Through)"]
+    subgraph EB["Isolated Rear Electronics Bay"]
+        AMP["TPA3110 Amp on M3 Standoffs\n(10mm Heatsink Clearance)"]
+        BAT["12V 3S Li-Ion Pack\n(EVA Foam + Velcro Strap)"]
+        BUCK["LM2596 5V Buck + Switch + DC Jack"]
+    end
+
+    AMP -->|"18 AWG Speaker Leads"| WALL
+    WALL -->|"Airtight Sealed"| DRV
+                </pre>
+            </div>
+
+            <h3>Enclosure Volume &amp; Port Tuning Reference</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>Driver Size</th><th>Sealed Volume (per driver)</th><th>Ported Volume (per driver)</th><th>Port ID &times; Length (60Hz)</th><th>3D Print Wall Spec</th></tr></thead>
+                    <tbody>
+                        <tr><td>3-Inch Full-Range (15W)</td><td>1.5L&ndash;2.0L (+50% Polyfill)</td><td>2.5L&ndash;3.0L</td><td>32mm ID &times; 20 cm</td><td>5 Perimeters (4mm), 45% Gyroid</td></tr>
+                        <tr><td>4-Inch Full-Range (25W)</td><td>2.2L&ndash;2.8L (+50% Polyfill)</td><td>3.2L&ndash;4.0L</td><td>38mm ID &times; 22 cm</td><td>6 Perimeters (4.5mm), 50% Gyroid</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>1. Sizing Internal Volume (Sealed vs. Ported)</h2>
+            <p>For typical 3-inch to 4-inch full-range 4&Omega; drivers (15W&ndash;25W RMS):</p>
+            <ul>
+                <li><strong>Sealed Box:</strong> Aim for <strong>1.8L to 2.5L per driver</strong>, stuffed loosely (~50% fill) with acoustic polyfill. Sealed enclosures roll off gently below resonance and protect small cones from over-excursion.</li>
+                <li><strong>Ported (Bass-Reflex):</strong> Aim for <strong>2.8L to 3.8L per driver</strong>, tuned to <strong>55Hz&ndash;65Hz</strong>. Gives a +3dB to +5dB bass boost near tuning, but requires a rigid port tube and a high-pass filter below tuning.</li>
+            </ul>
+
+            <h2>2. 3D Printing Settings That Stop Cabinet Resonance</h2>
+            <p>Standard 2-wall PLA prints buzz like a kazoo at 15W per channel. Use these structural slicer settings:</p>
+            <ul>
+                <li><strong>Material:</strong> PETG or ASA/ABS (won't warp in a hot car like PLA).</li>
+                <li><strong>Wall Line Count:</strong> <strong>5 to 6 perimeters</strong> (3.5mm&ndash;4.5mm solid wall thickness).</li>
+                <li><strong>Infill:</strong> <strong>40%&ndash;60% Gyroid</strong> infill for isotropic stiffness and internal wave diffusion.</li>
+                <li><strong>Internal Bracing:</strong> Add 6mm-thick cross-ribs connecting the front baffle to the rear panel so large flat walls can't flex.</li>
+            </ul>
+
+            <h2 id="tuning">3. Port Tuning Math (Quick Reference)</h2>
+            <p>For a cylindrical bass-reflex port in a 3.0L chamber tuned to 60Hz using a 32mm inner-diameter (D = 3.2 cm) flared tube:</p>
+            <pre class="wiring-diagram">Port Length L ≈ (23562.5 × D²) / (V_liters × Fb²) - (0.73 × D)
+L ≈ (23562.5 × 10.24) / (3.0 × 3600) - (0.73 × 3.2)
+L ≈ 22.3 - 2.34 ≈ 20.0 cm (use a 90° elbow inside the box if needed)</pre>
+
+            <h2>4. Airtight Sealing Checklist</h2>
+            <ol>
+                <li><strong>3D Print Seams:</strong> Brush a thin coat of 2-part epoxy or polyurethane inside the chamber to seal layer-line micro-leaks.</li>
+                <li><strong>Driver Gaskets:</strong> Always place 2mm closed-cell EVA foam tape under every speaker flange and rear control plate.</li>
+                <li><strong>Wire Pass-Throughs:</strong> Seal the hole between the electronics bay and acoustic chamber with hot glue or neutral-cure silicone.</li>
+            </ol>
+
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item">
+                <h3>How thick should 3D printed speaker enclosure walls be?</h3>
+                <p>Use 5 to 6 perimeters (3.5mm to 4.5mm wall thickness) with 40% to 60% Gyroid infill in PETG or ASA/ABS, plus internal cross-bracing ribs to eliminate cabinet resonance.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What internal volume do 3-inch to 4-inch full-range drivers need?</h3>
+                <p>Aim for 1.8L to 2.5L per driver for a sealed enclosure with 50% polyfill, or 2.8L to 3.8L per driver for a bass-reflex ported box tuned to 55Hz&ndash;65Hz.</p>
+            </div>
+
+            <div class="author-box">
+                <span class="brand-mark" style="width:52px;height:52px;font-size:20px;flex-shrink:0;">S</span>
+                <div class="author-info">
+                    <h3><a href="../about.html" style="color: var(--text-1); text-decoration: none;">SetupLoom Engineering Team</a></h3>
+                    <p>We build practical hardware guides, productivity tools, and web applications for makers, engineers, and developers.</p>
+                </div>
+            </div>
+
+            <div class="related-links">
+                <h3>Explore More DIY Audio Guides</h3>
+                <a href="diy-bluetooth-speaker.html">&rarr; How to Build a Custom 30W Bluetooth Speaker (Full Build Guide)</a>
+                <a href="tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html">&rarr; TWS Stereo Pairing &amp; DSP Acoustic Tuning Guide</a>
+                <a href="class-d-amplifier-power-supply-wiring-guide.html">&rarr; Class-D Amplifier Power Supply &amp; Isolation Guide</a>
+            </div>
+        </div>
+    </main>
+
+        <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+                    <p>Independent technical guides on desk setups, studio audio, and DIY electronics hardware.</p>
+                </div>
+                <div class="footer-links"><h3>Publication</h3><a href="../blog.html">All Guides</a><a href="../about.html">About Us</a><a href="../contact.html">Contact</a></div>
+                <div class="footer-links"><h3>Legal</h3><a href="../privacy.html">Privacy Policy</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
+            </div>
+            <div class="footer-bottom"><span>&copy; 2026 SetupLoom (www.setuploom.com). All rights reserved.</span><span>hello@setuploom.com</span></div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</body>
+</html>

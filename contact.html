@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Contact SetupLoom for technical feedback, hardware partnerships, or editorial inquiries.">
+    <title>Contact Us | SetupLoom</title>
+    <link rel="canonical" href="https://www.setuploom.com/contact.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="blog.html">Guides</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: 56px; max-width: 720px; margin: 0 auto;">
+        <div class="container">
+            <h1 style="font-size: 38px; font-weight: 800; margin-bottom: 14px;">Contact <span class="gradient-text">SetupLoom</span></h1>
+            <p style="color: var(--text-2); margin-bottom: 28px; font-size: 16.5px;">
+                For build questions, schematic corrections, or brand/affiliate inquiries, reach our editorial desk directly:
+            </p>
+            <div class="card" style="padding: 28px; gap: 16px;">
+                <p style="color: var(--text-2);"><strong>Email:</strong> <code id="emailText" style="color: var(--accent);">hello@setuploom.com</code></p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="mailto:hello@setuploom.com" class="btn btn-primary">Send Email</a>
+                    <button type="button" id="copyBtn" class="btn btn-outline">Copy Email Address</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>&copy; 2026 SetupLoom (www.setuploom.com).</span>
+                <span><a href="privacy.html">Privacy Policy</a> &bull; <a href="affiliate-disclosure.html">Affiliate Disclosure</a></span>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('copyBtn').addEventListener('click', function () {
+            navigator.clipboard.writeText('hello@setuploom.com');
+            this.textContent = 'Copied!';
+            setTimeout(() => { this.textContent = 'Copy Email Address'; }, 2000);
+        });
+    </script>
+</body>
+</html>

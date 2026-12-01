@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Eliminate power-supply whine, hiss, and voltage sag in DIY Class-D speakers. Complete TPA3110 power bus, LM2596 buck filtering, and star-ground wiring guide.">
+    <meta name="keywords" content="class d amplifier power supply, tpa3110 wiring guide, eliminate bluetooth ground loop whine, lm2596 buck converter audio, diy speaker power bus">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <title>Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide | SetupLoom</title>
+    <link rel="canonical" href="https://www.setuploom.com/articles/class-d-amplifier-power-supply-wiring-guide.html">
+
+    <meta property="og:title" content="Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide (TPA3110)">
+    <meta property="og:description" content="Stop power-supply whine and bass brownouts in DIY Class-D speakers with star-ground wiring and buck-rail filtering.">
+    <meta property="og:url" content="https://www.setuploom.com/articles/class-d-amplifier-power-supply-wiring-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SetupLoom">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide">
+    <meta name="twitter:description" content="Complete TPA3110 power bus, LM2596 5V buck filtering, and star-ground wiring guide for noise-free DIY audio.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.setuploom.com/articles/class-d-amplifier-power-supply-wiring-guide.html"
+      },
+      "headline": "Class-D Amplifier Power Supply & Ground-Loop Isolation Guide (TPA3110 / TPA3116)",
+      "description": "Eliminate power-supply whine, hiss, and voltage sag in DIY Class-D speakers. Complete TPA3110 power bus, LM2596 buck filtering, and star-ground wiring guide.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+      "author": { "@type": "Organization", "name": "SetupLoom", "url": "https://www.setuploom.com/about.html" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SetupLoom",
+        "logo": { "@type": "ImageObject", "url": "https://www.setuploom.com/assets/logo.png" }
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my DIY Bluetooth speaker whine when audio is paused?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High-pitched whine is usually caused by a ground loop when the Bluetooth module and Class-D amplifier share a daisy-chained ground wire or an unfiltered 5V buck rail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What capacitor value stops TPA3110 bass stuttering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Soldering a 1000uF 25V low-ESR electrolytic capacitor directly across the TPA3110 VCC and GND pads buffers transient bass current spikes and prevents under-voltage dropouts."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article-container { max-width: 780px; margin: 0 auto; padding: 48px 22px 80px; }
+        .article-header { margin-bottom: 30px; }
+        .article-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
+        .article-breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .article-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; line-height: 1.16; color: var(--text-1); margin-bottom: 14px; letter-spacing: -0.02em; }
+        .article-meta { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--text-3); flex-wrap: wrap; }
+        .article-featured-img { width: 100%; height: auto; max-height: 440px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin: 24px 0 34px; display: block; }
+        .article-body { font-size: 17px; line-height: 1.78; color: var(--text-2); }
+        .article-body h2 { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--text-1); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .article-body h3 { font-size: 19px; font-weight: 700; color: var(--text-1); margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 18px; color: var(--text-2); }
+        .article-body ul, .article-body ol { margin: 12px 0 22px 24px; color: var(--text-2); }
+        .article-body li { margin-bottom: 9px; line-height: 1.7; }
+        .article-body strong { color: var(--text-1); }
+        .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+        .article-body code { background: var(--bg-muted); padding: 2px 6px; border-radius: 5px; font-size: 0.88em; color: var(--text-1); border: 1px solid var(--border); }
+        .toc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 30px; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+        .toc-bar a { font-size: 13px; font-weight: 600; color: var(--text-2); text-decoration: none; padding: 4px 11px; border-radius: 999px; background: var(--bg-muted); }
+        .toc-bar a:hover { background: var(--text-1); color: #ffffff; }
+        .btn-price { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: var(--text-1); color: #ffffff !important; font-size: 12px; font-weight: 600; text-decoration: none !important; vertical-align: middle; }
+        .btn-price:hover { background: var(--accent); }
+        .mermaid-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; overflow-x: auto; margin: 24px 0; text-align: center; }
+        .desk-blueprint { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px 0; display: grid; gap: 12px; }
+        .zone-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .zone-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+        .zone-box.zone-under { border-color: #d97706; background: #fffbeb; }
+        .zone-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; }
+        .zone-title { font-size: 14.5px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+        .zone-detail { font-size: 12.5px; color: var(--text-3); line-height: 1.45; }
+        .spec-table-wrap { overflow-x: auto; margin: 24px 0; border-radius: 10px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-surface); text-align: left; }
+        .spec-table th, .spec-table td { padding: 11px 15px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: var(--bg-muted); color: var(--text-1); font-weight: 700; }
+        .alert-box { background: #fffbeb; border-left: 3px solid #d97706; padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 14.5px; color: var(--text-2); }
+        .alert-box strong { color: #92400e; }
+        .bom-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin: 22px 0; }
+        .bom-card ul { margin: 0 0 0 20px; }
+        .faq-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+        .faq-item h3 { margin: 0 0 8px; font-size: 17px; color: var(--text-1); }
+        .faq-item p { margin: 0; font-size: 15px; color: var(--text-2); line-height: 1.6; }
+        .author-box { display: flex; align-items: center; gap: 18px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 44px 0; }
+        .author-info h3 { margin: 0 0 4px; font-size: 17px; color: var(--text-1); }
+        .author-info p { margin: 0; font-size: 14px; color: var(--text-3); line-height: 1.5; }
+        .related-links { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 32px; }
+        .related-links h3 { margin: 0 0 14px; font-size: 17px; color: var(--text-1); }
+        .related-links a { display: block; color: var(--accent); text-decoration: none; margin-bottom: 8px; font-size: 14.5px; }
+        .related-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+        <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-mark">S</span>
+                <span>SetupLoom</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="../blog.html" class="active">Guides</a></li>
+                <li><a href="../index.html#calculator">Power Calculator</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container">
+        <header class="article-header">
+            <div class="article-breadcrumb">
+                <a href="/">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; <span>Class-D Power &amp; Isolation</span>
+            </div>
+            <h1 class="article-title">Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide (TPA3110 / TPA3116)</h1>
+            <div class="article-meta">
+                <span>By SetupLoom Editorial Team</span><span>•</span><span>November 29, 2026</span><span>•</span><span>5 Min Read</span><span>•</span><span style="color: var(--accent); font-weight: 600;">Class-D Circuits</span>
+            </div>
+        </header>
+
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" data-pin-media="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&h=1500&q=80" alt="Class-D Amplifier PCB and Power Regulation Circuit" class="article-featured-img">
+
+        <div class="article-body">
+            <p>Most DIY Bluetooth speakers fail on the power rail, not the acoustics. You solder everything together, pair your phone, and hear a high-pitched whine every time the Bluetooth module polls or an LED blinks.</p>
+            <p>That noise is almost always a <strong>shared ground-loop</strong> or an <strong>unfiltered buck-converter rail</strong>. Here is how to design a dead-quiet Class-D power bus using discrete modules.</p>
+
+            <div class="alert-box">
+                <strong>Affiliate Disclosure:</strong> Some hardware links below are affiliate links. As an Amazon Associate, SetupLoom may earn a small commission from qualifying purchases at no extra cost to you.
+            </div>
+            <nav class="toc-bar" aria-label="Article sections"><a href="#bom">Parts BOM</a><a href="#wiring">Isolation Diagram</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></nav>
+
+            <h2>Why Class-D Amps Need Clean Power Rails</h2>
+            <p>Class-D stages like the <a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener">TPA3110 Amplifier</a> switch output MOSFETs at hundreds of kilohertz. While they achieve ~88&ndash;90% efficiency, their high-frequency switching currents can couple into sensitive 5V Bluetooth audio receivers if both stages share thin ground traces.</p>
+
+            <h2 id="bom">What You Need</h2>
+            <div class="bom-card">
+                <ul>
+                    <li><strong><a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener">TPA3110 Amplifier</a> <a href="https://link.amazon/B0bvqsdtx" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> 2 &times; 15W Class-D stereo amplifier board (8V&ndash;24V DC input). <em>(Need more headroom? Upgrade to a <a href="https://link.amazon/B0dug923c" target="_blank" rel="nofollow sponsored noopener">TPA3116D2 2&times;50W Board</a> <a href="https://link.amazon/B0dug923c" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>.)</em></li>
+                    <li><strong><a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener">12V Lithium-Ion Pack</a> <a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> 3S Li-ion pack (11.1V nominal / 12.6V max) with an integrated 10A+ BMS.</li>
+                    <li><strong><a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a> <a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> DC-DC buck converter stepped down to 5.00V for auxiliary logic, LEDs, or an external Bluetooth receiver.</li>
+                    <li><strong><a href="https://link.amazon/B0iHLd5Fk" target="_blank" rel="nofollow sponsored noopener">B0505S-1W Isolated DC-DC Module</a> <a href="https://link.amazon/B0iHLd5Fk" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> 5V-to-5V galvanic isolator to completely break ground loops on standalone Bluetooth receivers.</li>
+                    <li><strong><a href="https://link.amazon/B05xuPa6M" target="_blank" rel="nofollow sponsored noopener">Bulk Capacitance (1000&micro;F / 25V Kit)</a> <a href="https://link.amazon/B05xuPa6M" target="_blank" rel="nofollow sponsored noopener" class="btn-price">Check Price &rarr;</a>:</strong> Low-ESR electrolytic capacitors (1000&micro;F / 25V + 470&micro;F / 25V) to buffer bass transients and filter buck ripple.</li>
+                    <li><strong>Wire:</strong> 16&ndash;18 AWG silicone wire for main power; twisted-pair 22 AWG for audio signals.</li>
+                </ul>
+            </div>
+
+            <h2 id="wiring">Step 1: Isolate High-Current &amp; Logic Grounds</h2>
+            <p>Never daisy-chain the negative wire from the battery &rarr; amplifier &rarr; buck converter &rarr; Bluetooth module. Instead, wire a <strong>star-ground node</strong> directly at the main power switch or battery negative terminal:</p>
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart TB
+    BAT["12V 3S Li-Ion Pack (P+ / P-)"]
+    STAR["STAR GROUND NODE\n(Single Low-Impedance Node)"]
+    SW["Main Power Switch (10A)"]
+    RES["1000uF 25V Low-ESR + 100nF\n(Bulk Decoupling at Amp)"]
+    AMP["TPA3110 / TPA3116D2\nClass-D Power Stage"]
+    BUCK["LM2596 Buck Converter\n(12V -> 5.00V)"]
+    FILT["470uF 25V + 100nF\nBuck Output Ripple Filter"]
+    ISO["B0505S-1W Galvanic Isolator\n(5V In -> Isolated 5V Out)"]
+    BT["Standalone Bluetooth Receiver\n(Isolated AGND)"]
+
+    BAT -->|"P+ 16 AWG"| SW
+    BAT -->|"P- 16 AWG"| STAR
+    SW -->|"12V 16 AWG"| RES
+    RES -->|"VCC"| AMP
+    STAR -->|"GND 16 AWG"| AMP
+    SW -->|"12V 18 AWG"| BUCK
+    STAR -->|"IN- 18 AWG"| BUCK
+    BUCK -->|"OUT+ / OUT-"| FILT
+    FILT -->|"+Vin / -Vin"| ISO
+    ISO -->|"+Vout / -Vout (No DC Ground Loop)"| BT
+    BT -->|"L / R / AGND (Shielded 22 AWG)"| AMP
+                </pre>
+            </div>
+
+            <h3 id="troubleshooting">Noise &amp; Brownout Troubleshooting Matrix</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>Symptom</th><th>Root Cause</th><th>Exact Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>High-pitched whine when BT searches</td><td>Shared ground loop between amp &amp; 5V BT</td><td>Star-ground at battery <code>P-</code> + add <code>B0505S-1W</code> isolator</td></tr>
+                        <tr><td>150kHz switching hiss at idle</td><td>Unfiltered LM2596 output ripple</td><td>Add 470&micro;F electrolytic + 100nF ceramic on <code>OUT+/OUT-</code></td></tr>
+                        <tr><td>Audio cuts out on heavy bass hits</td><td>Battery lead inductance / voltage sag</td><td>Solder 1000&micro;F / 25V low-ESR cap across amp <code>VCC/GND</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Step 2: Filter the LM2596 5V Rail</h2>
+            <p>The <a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a> switches at ~150kHz. Always calibrate it to <strong>5.00V</strong> with a multimeter before connecting any load, then add a <strong>470&micro;F electrolytic + 100nF ceramic capacitor</strong> across <code>OUT+</code> and <code>OUT-</code> right at the load to suppress switching ripple.</p>
+            <p>If your Bluetooth receiver still exhibits ground-loop whine when sharing a battery with the amp, insert a <strong>B0505S-1W isolated DC-DC converter</strong> in series with the 5V receiver rail to break the DC ground path completely.</p>
+
+            <h2>Step 3: Add Bulk Capacitance for Bass Transients</h2>
+            <p>Kick drums demand instantaneous current spikes. When a <a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener">12V Lithium-Ion Pack</a> has long leads, wire inductance causes momentary voltage dips that trigger the TPA3110's under-voltage lockout. Solder a <strong>1000&micro;F / 25V low-ESR capacitor</strong> directly across the TPA3110 <code>VCC</code> and <code>GND</code> pads.</p>
+
+            <h2>Bench Verification Checklist</h2>
+            <ol>
+                <li><strong>Idle Noise Test:</strong> Power on with Bluetooth disconnected&mdash;ear 5 cm from the woofer should hear zero hum or digital chatter.</li>
+                <li><strong>Thermal Check:</strong> Run pink noise at 75% volume for 10 minutes; verify the LM2596 inductor and TPA3110 heatsink stay below 60&deg;C.</li>
+                <li><strong>Brownout Test:</strong> Sweep 50Hz&ndash;80Hz bass tones at 90% volume and confirm the LEDs do not dim or flicker.</li>
+            </ol>
+
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item">
+                <h3>Why does my DIY Bluetooth speaker whine when audio is paused?</h3>
+                <p>High-pitched whine is usually caused by a ground loop when the Bluetooth module and Class-D amplifier share a daisy-chained ground wire or an unfiltered 5V buck rail.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What capacitor value stops TPA3110 bass stuttering?</h3>
+                <p>Soldering a 1000&micro;F 25V low-ESR electrolytic capacitor directly across the TPA3110 VCC and GND pads buffers transient bass current spikes and prevents under-voltage dropouts.</p>
+            </div>
+
+            <div class="author-box">
+                <span class="brand-mark" style="width:52px;height:52px;font-size:20px;flex-shrink:0;">S</span>
+                <div class="author-info">
+                    <h3><a href="../about.html" style="color: var(--text-1); text-decoration: none;">SetupLoom Engineering Team</a></h3>
+                    <p>We build practical hardware guides, productivity tools, and web applications for makers, engineers, and developers.</p>
+                </div>
+            </div>
+
+            <div class="related-links">
+                <h3>Explore More DIY Audio Guides</h3>
+                <a href="diy-bluetooth-speaker.html">&rarr; How to Build a Custom 30W Bluetooth Speaker (Full Build Guide)</a>
+                <a href="18650-lithium-ion-battery-pack-bluetooth-speaker.html">&rarr; How to Wire a 12V 3S 18650 Battery Pack with BMS</a>
+                <a href="3d-printed-speaker-enclosure-port-tuning-guide.html">&rarr; 3D Printed &amp; CNC Speaker Enclosure Design Guide</a>
+            </div>
+        </div>
+    </main>
+
+        <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+                    <p>Independent technical guides on desk setups, studio audio, and DIY electronics hardware.</p>
+                </div>
+                <div class="footer-links"><h3>Publication</h3><a href="../blog.html">All Guides</a><a href="../about.html">About Us</a><a href="../contact.html">Contact</a></div>
+                <div class="footer-links"><h3>Legal</h3><a href="../privacy.html">Privacy Policy</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
+            </div>
+            <div class="footer-bottom"><span>&copy; 2026 SetupLoom (www.setuploom.com). All rights reserved.</span><span>hello@setuploom.com</span></div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</body>
+</html>
