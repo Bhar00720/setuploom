@@ -91,15 +91,15 @@
         .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
         .article-body code { background: var(--bg-muted); padding: 2px 6px; border-radius: 5px; font-size: 0.88em; color: var(--text-1); border: 1px solid var(--border); }
         .toc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 30px; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
-        .toc-bar a { font-size: 13px; font-weight: 600; color: var(--text-2); text-decoration: none; padding: 4px 11px; border-radius: 999px; background: var(--bg-muted); }
-        .toc-bar a:hover { background: var(--text-1); color: #ffffff; }
-        .btn-price { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: var(--text-1); color: #ffffff !important; font-size: 12px; font-weight: 600; text-decoration: none !important; vertical-align: middle; }
-        .btn-price:hover { background: var(--accent); }
+        .toc-bar a { font-size: 12.5px; font-weight: 600; color: var(--text-2); text-decoration: none; padding: 4px 10px; border-radius: 4px; background: var(--bg-muted); }
+        .toc-bar a:hover { background: var(--accent); color: #ffffff; }
+        .btn-price { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 6px; background: var(--accent); color: #ffffff !important; font-size: 12px; font-weight: 600; text-decoration: none !important; vertical-align: middle; }
+        .btn-price:hover { background: var(--accent-hover); }
         .mermaid-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; overflow-x: auto; margin: 24px 0; text-align: center; }
         .desk-blueprint { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px 0; display: grid; gap: 12px; }
         .zone-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
         .zone-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-        .zone-box.zone-under { border-color: #d97706; background: #fffbeb; }
+        .zone-box.zone-under { border-color: var(--brass); background: #f5efe6; }
         .zone-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; }
         .zone-title { font-size: 14.5px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
         .zone-detail { font-size: 12.5px; color: var(--text-3); line-height: 1.45; }
@@ -107,8 +107,8 @@
         .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-surface); text-align: left; }
         .spec-table th, .spec-table td { padding: 11px 15px; border-bottom: 1px solid var(--border); color: var(--text-2); }
         .spec-table th { background: var(--bg-muted); color: var(--text-1); font-weight: 700; }
-        .alert-box { background: #fffbeb; border-left: 3px solid #d97706; padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 14.5px; color: var(--text-2); }
-        .alert-box strong { color: #92400e; }
+        .alert-box { background: #f5efe6; border-left: 3px solid var(--brass); padding: 15px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 14.5px; color: var(--text-2); }
+        .alert-box strong { color: var(--text-1); }
         .bom-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin: 22px 0; }
         .bom-card ul { margin: 0 0 0 20px; }
         .faq-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
@@ -127,8 +127,7 @@
         <nav class="navbar">
         <div class="container nav-container">
             <a href="/" class="nav-brand">
-                <span class="brand-mark">S</span>
-                <span>SetupLoom</span>
+                <span>SetupLoom</span><span class="brand-dot">.</span>
             </a>
             <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
             <ul class="nav-links" id="navLinks">
@@ -264,7 +263,7 @@ flowchart TB
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="/" class="nav-brand"><span class="brand-mark">S</span><span>SetupLoom</span></a>
+                    <a href="/" class="nav-brand"><span>SetupLoom</span><span class="brand-dot">.</span></a>
                     <p>Independent technical guides on desk setups, studio audio, and DIY electronics hardware.</p>
                 </div>
                 <div class="footer-links"><h3>Publication</h3><a href="../blog.html">All Guides</a><a href="../about.html">About Us</a><a href="../contact.html">Contact</a></div>
