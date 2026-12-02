@@ -37,4 +37,34 @@ document.addEventListener('DOMContentLoaded', () => {
             bar.style.width = pct.toFixed(1) + '%';
         }, { passive: true });
     }
+
+    // Dual-Store Affiliate Geo-Router (US Amazon.com vs India Amazon.in)
+    function detectDefaultStore() {
+        try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') return 'in';
+        } catch (e) {}
+        return 'us';
+    }
+
+    function applyStore(store) {
+        const target = (store === 'in') ? 'in' : 'us';
+        document.querySelectorAll('a[data-us][data-in]').forEach(a => {
+            a.href = (target === 'in') ? a.dataset.in : a.dataset.us;
+        });
+        document.querySelectorAll('.store-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.store === target);
+        });
+    }
+
+    const savedStore = localStorage.getItem('setuploom_store') || detectDefaultStore();
+    applyStore(savedStore);
+
+    document.querySelectorAll('.store-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const chosen = btn.dataset.store;
+            localStorage.setItem('setuploom_store', chosen);
+            applyStore(chosen);
+        });
+    });
 });

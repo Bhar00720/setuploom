@@ -78,6 +78,29 @@ a { color: inherit; text-decoration: none; }
 .nav-links a { font-size: 13.5px; font-weight: 500; color: var(--text-2); letter-spacing: 0.01em; transition: color 0.15s; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
+.store-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--bg-surface);
+}
+.store-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-3);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+.store-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
 .nav-toggle span { width: 22px; height: 1.5px; background: var(--text-1); }
 
